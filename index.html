@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Babe Cave Saloon | Where Style Meets Elegance in Jaipur</title>
+    <meta name="description" content="Jaipur's premier destination for luxury hair styling, coloring, spa treatments, and manicures. Book your next beauty appointment now.">
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Phosphor Icons (for stylish icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+    
+    <!-- Configure Tailwind & Fonts -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // Enable dark mode via 'dark' class
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-pink': '#f4a2ad',    // Soft Rose/Pink
+                        'accent-gold': '#b8860b',     // Elegant Dark Gold
+                        'dark-text': '#1e1e1e',       // Near Black
+                        'light-bg': '#ffffff',        // White
+                        'dark-bg': '#2c2c2c',         // Dark Gray
+                        'card-dark': '#3a3a3a',       // Slightly lighter card background in dark mode
+                    },
+                    fontFamily: {
+                        // Playfair Display for headers, Inter for body
+                        display: ['"Playfair Display"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Import Playfair Display for a luxurious feel */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+        /* Ensure smooth scroll for navigation links */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Base styles for light mode */
+        body {
+            @apply bg-light-bg text-dark-text font-sans transition-colors duration-500;
+        }
+
+        /* Dark mode specific styles */
+        .dark body {
+            @apply bg-dark-bg text-light-bg;
+        }
+
+        /* Custom stylish border for the logo placeholder */
+        .logo-text {
+            border: 2px solid;
+            @apply border-dark-text dark:border-primary-pink p-1 tracking-widest transition-colors duration-500;
+        }
+
+        /* Custom scrollbar for better aesthetics (optional, but modern) */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { @apply bg-light-bg dark:bg-dark-bg; }
+        ::-webkit-scrollbar-thumb { @apply bg-primary-pink/50 rounded-full; }
+        ::-webkit-scrollbar-thumb:hover { @apply bg-primary-pink; }
+
+        /* Custom shadow for depth */
+        .card-shadow {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.05);
+            @apply dark:shadow-xl dark:shadow-black/20;
+        }
+    </style>
+</head>
+<body id="top">
+
+    <!-- Header & Sticky Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 dark:bg-dark-bg/95 shadow-lg dark:shadow-black/50 backdrop-blur-sm transition-colors duration-500">
+        <div class="container mx-auto flex items-center justify-between p-4 md:px-8">
+            <!-- Logo Placeholder -->
+            <a href="#top" class="text-xl md:text-2xl font-display font-bold uppercase logo-text">
+                The Babe Cave
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-6 font-medium text-dark-text dark:text-light-bg">
+                <a href="#services" class="hover:text-primary-pink transition duration-300">Services</a>
+                <a href="#gallery" class="hover:text-primary-pink transition duration-300">Gallery</a>
+                <a href="#about" class="hover:text-primary-pink transition duration-300">About</a>
+                <a href="#contact" class="hover:text-primary-pink transition duration-300">Book Now</a>
+            </nav>
+
+            <!-- Mode Toggle & Mobile Menu Button -->
+            <div class="flex items-center space-x-4">
+                <button id="mode-toggle" class="p-2 rounded-full hover:bg-primary-pink/20 transition duration-300 text-dark-text dark:text-light-bg">
+                    <i class="ph ph-moon text-xl" id="mode-icon"></i>
+                </button>
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-primary-pink/20 transition duration-300 text-dark-text dark:text-light-bg">
+                    <i class="ph ph-list text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden absolute w-full bg-white dark:bg-dark-bg shadow-xl transition-colors duration-500">
+            <nav class="flex flex-col p-4 space-y-3 font-medium text-lg">
+                <a href="#services" class="p-2 rounded-lg hover:bg-primary-pink/20" onclick="toggleMobileMenu()">Services</a>
+                <a href="#gallery" class="p-2 rounded-lg hover:bg-primary-pink/20" onclick="toggleMobileMenu()">Gallery</a>
+                <a href="#about" class="p-2 rounded-lg hover:bg-primary-pink/20" onclick="toggleMobileMenu()">About</a>
+                <a href="#contact" class="p-2 rounded-lg hover:bg-primary-pink/20" onclick="toggleMobileMenu()">Book Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section class="relative h-[85vh] flex items-center justify-center overflow-hidden">
+            <!-- Background Image Placeholder (Simulated high quality image) -->
+            <div class="absolute inset-0 bg-cover bg-center transition-all duration-1000 animate-pulse-bg"
+                 style="background-image: url('https://placehold.co/1920x1080/1e1e1e/f4a2ad?text=Luxury+Saloon+Interior');">
+            </div>
+            <!-- Overlay for Contrast -->
+            <div class="absolute inset-0 bg-dark-text/40 dark:bg-black/60"></div>
+            
+            <div class="z-10 text-center p-6 max-w-2xl mx-auto transform translate-y-[-10px] animate-fade-in">
+                <p class="text-lg text-primary-pink font-display italic mb-2">Welcome to The Babe Cave</p>
+                <h1 class="text-5xl md:text-7xl font-display font-extrabold text-white leading-tight mb-6 tracking-wide drop-shadow-lg">
+                    Where Style Meets Elegance in Jaipur.
+                </h1>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#contact" class="px-8 py-3 bg-primary-pink text-dark-text font-bold rounded-full transition duration-500 hover:bg-white/90 hover:shadow-2xl card-shadow">
+                        Book Your Appointment
+                    </a>
+                    <a href="#services" class="px-8 py-3 bg-transparent border-2 border-white text-white font-bold rounded-full transition duration-500 hover:bg-primary-pink hover:border-primary-pink hover:text-dark-text">
+                        Explore Services
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Featured Services & Testimonials Preview -->
+        <section class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-display font-semibold text-center mb-16">
+                    Featured Luxuries
+                </h2>
+                
+                <!-- Featured Services Grid -->
+                <div class="grid md:grid-cols-3 gap-8 mb-20">
+                    <!-- Feature Card 1 -->
+                    <div class="p-6 rounded-xl card-shadow bg-white dark:bg-card-dark transition-all duration-500 hover:scale-[1.02]">
+                        <i class="ph ph-sparkle text-4xl text-accent-gold mb-3"></i>
+                        <h3 class="text-xl font-semibold mb-2">Signature Coloring</h3>
+                        <p class="text-sm opacity-80">Balayage, ombre, and global coloring with premium, long-lasting products imported from Milan.</p>
+                        <a href="#services" class="mt-3 inline-block text-primary-pink font-medium text-sm hover:underline">View Details &rarr;</a>
+                    </div>
+                    <!-- Feature Card 2 -->
+                    <div class="p-6 rounded-xl card-shadow bg-white dark:bg-card-dark transition-all duration-500 hover:scale-[1.02]">
+                        <i class="ph ph-heartbeat text-4xl text-accent-gold mb-3"></i>
+                        <h3 class="text-xl font-semibold mb-2">Rejuvenating Spa</h3>
+                        <p class="text-sm opacity-80">Customized facials, deep-tissue massages, and holistic treatments designed for total relaxation.</p>
+                        <a href="#services" class="mt-3 inline-block text-primary-pink font-medium text-sm hover:underline">View Details &rarr;</a>
+                    </div>
+                    <!-- Feature Card 3 -->
+                    <div class="p-6 rounded-xl card-shadow bg-white dark:bg-card-dark transition-all duration-500 hover:scale-[1.02]">
+                        <i class="ph ph-gem text-4xl text-accent-gold mb-3"></i>
+                        <h3 class="text-xl font-semibold mb-2">Bridal Glam</h3>
+                        <p class="text-sm opacity-80">Complete bridal packages including hair, makeup, and pre-wedding skin preparation. Flawless on your big day.</p>
+                        <a href="#services" class="mt-3 inline-block text-primary-pink font-medium text-sm hover:underline">View Details &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Testimonials Slider (Simple implementation) -->
+                <div class="max-w-3xl mx-auto p-8 rounded-xl bg-primary-pink/10 dark:bg-primary-pink/20 transition-colors duration-500">
+                    <p class="text-xl md:text-2xl font-display italic text-center mb-6">
+                        "The atmosphere is incredible, and my stylist listened perfectly. Truly the best salon experience I’ve ever had in Jaipur!"
+                    </p>
+                    <p class="text-center font-semibold text-accent-gold">- Anjali M., Regular Client</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 3. Services Section -->
+        <section id="services" class="py-16 md:py-24 bg-dark-text/5 dark:bg-dark-bg/80 transition-colors duration-500">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-display font-semibold text-center mb-16">
+                    Our Full Service Menu
+                </h2>
+
+                <div class="space-y-12">
+                    <!-- Service Category 1: Hair -->
+                    <div class="p-6 rounded-xl bg-white dark:bg-card-dark card-shadow">
+                        <h3 class="text-2xl font-display font-bold mb-6 text-primary-pink flex items-center">
+                            <i class="ph ph-scissors-duotone text-3xl mr-3"></i> Haircuts & Styling
+                        </h3>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="border-b pb-3 border-dark-text/10 dark:border-white/10">
+                                <p class="flex justify-between font-semibold">Women's Haircut <span class="text-accent-gold">₹1200</span></p>
+                                <p class="text-sm opacity-70">Includes consultation, wash, massage, and blow-dry.</p>
+                            </div>
+                            <div class="border-b pb-3 border-dark-text/10 dark:border-white/10">
+                                <p class="flex justify-between font-semibold">Global Hair Color <span class="text-accent-gold">₹5500+</span></p>
+                                <p class="text-sm opacity-70">Full head color application by senior stylist.</p>
+                            </div>
+                            <div class="border-b pb-3 border-dark-text/10 dark:border-white/10">
+                                <p class="flex justify-between font-semibold">Keratin Treatment <span class="text-accent-gold">₹8000+</span></p>
+                                <p class="text-sm opacity-70">Long-lasting smoothing and defrizzing treatment.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Category 2: Skin & Spa -->
+                    <div class="p-6 rounded-xl bg-white dark:bg-card-dark card-shadow">
+                        <h3 class="text-2xl font-display font-bold mb-6 text-primary-pink flex items-center">
+                            <i class="ph ph-face-mask-duotone text-3xl mr-3"></i> Skin & Spa Treatments
+                        </h3>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="border-b pb-3 border-dark-text/10 dark:border-white/10">
+                                <p class="flex justify-between font-semibold">Signature Cleanup <span class="text-accent-gold">₹1500</span></p>
+                                <p class="text-sm opacity-70">Express facial for a quick glow and hydration.</p>
+                            </div>
+                            <div class="border-b pb-3 border-dark-text/10 dark:border-white/10">
+                                <p class="flex justify-between font-semibold">Luxury Hydrating Facial <span class="text-accent-gold">₹4000</span></p>
+                                <p class="text-sm opacity-70">90-minute treatment with advanced serums.</p>
+                            </div>
+                            <div class="border-b pb-3 border-dark-text/10 dark:border-white/10">
+                                <p class="flex justify-between font-semibold">Detox Body Wrap <span class="text-accent-gold">₹3200</span></p>
+                                <p class="text-sm opacity-70">Full body wrap to purify and rejuvenate the skin.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Category 3: Nails -->
+                    <div class="p-6 rounded-xl bg-white dark:bg-card-dark card-shadow">
+                        <h3 class="text-2xl font-display font-bold mb-6 text-primary-pink flex items-center">
+                            <i class="ph ph-hand-tap-duotone text-3xl mr-3"></i> Manicure & Pedicure
+                        </h3>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="border-b pb-3 border-dark-text/10 dark:border-white/10">
+                                <p class="flex justify-between font-semibold">Gel Manicure <span class="text-accent-gold">₹1800</span></p>
+                                <p class="text-sm opacity-70">Long-lasting gel polish with professional finishing.</p>
+                            </div>
+                            <div class="border-b pb-3 border-dark-text/10 dark:border-white/10">
+                                <p class="flex justify-between font-semibold">Luxury Pedicure <span class="text-accent-gold">₹2500</span></p>
+                                <p class="text-sm opacity-70">Includes foot spa, scrub, mask, and reflexology.</p>
+                            </div>
+                            <div class="border-b pb-3 border-dark-text/10 dark:border-white/10">
+                                <p class="flex justify-between font-semibold">Nail Art (Per Nail) <span class="text-accent-gold">₹200+</span></p>
+                                <p class="text-sm opacity-70">Customized, intricate nail designs.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="text-center mt-12 text-sm opacity-70">
+                    *All prices are subject to change and may vary based on hair length/density and product consumed.
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. Gallery Section -->
+        <section id="gallery" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-display font-semibold text-center mb-12">
+                    Our Work & Ambiance
+                </h2>
+                <p class="text-center max-w-xl mx-auto opacity-70 mb-10">A showcase of our latest styles, vibrant colors, and the chic, relaxing atmosphere of The Babe Cave.</p>
+                
+                <!-- Photo Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                    <!-- Images are placeholders styled to match the theme -->
+                    <img src="https://placehold.co/600x600/f4a2ad/1e1e1e?text=Balayage" alt="Hair Coloring Work" class="w-full h-full object-cover rounded-lg shadow-md transition duration-300 hover:scale-[1.03] hover:shadow-xl cursor-pointer">
+                    <img src="https://placehold.co/600x600/1e1e1e/f4a2ad?text=Bridal+Makeup" alt="Bridal Makeup Example" class="w-full h-full object-cover rounded-lg shadow-md transition duration-300 hover:scale-[1.03] hover:shadow-xl cursor-pointer">
+                    <img src="https://placehold.co/600x600/b8860b/ffffff?text=Salon+Interior" alt="Saloon Interior Vibe" class="w-full h-full object-cover rounded-lg shadow-md transition duration-300 hover:scale-[1.03] hover:shadow-xl cursor-pointer">
+                    <img src="https://placehold.co/600x600/f4a2ad/1e1e1e?text=Manicure" alt="Nail Art Example" class="w-full h-full object-cover rounded-lg shadow-md transition duration-300 hover:scale-[1.03] hover:shadow-xl cursor-pointer hidden sm:block">
+                    <img src="https://placehold.co/600x600/1e1e1e/f4a2ad?text=Hair+Cut" alt="Haircut and Styling" class="w-full h-full object-cover rounded-lg shadow-md transition duration-300 hover:scale-[1.03] hover:shadow-xl cursor-pointer hidden lg:block">
+                    <img src="https://placehold.co/600x600/f4a2ad/1e1e1e?text=Spa+Relax" alt="Spa Treatment Example" class="w-full h-full object-cover rounded-lg shadow-md transition duration-300 hover:scale-[1.03] hover:shadow-xl cursor-pointer hidden lg:block">
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. About Us Section -->
+        <section id="about" class="py-16 md:py-24 bg-primary-pink/10 dark:bg-card-dark/50 transition-colors duration-500">
+            <div class="container mx-auto px-6 lg:flex lg:items-center lg:space-x-12">
+                <!-- Image -->
+                <div class="lg:w-1/2 mb-8 lg:mb-0">
+                    <img src="https://placehold.co/800x500/b8860b/ffffff?text=The+Babe+Cave+Team" alt="The Babe Cave Team" class="rounded-xl shadow-2xl w-full h-auto object-cover">
+                </div>
+                <!-- Text Content -->
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-display font-semibold mb-6">
+                        Our Story: Luxury Redefined
+                    </h2>
+                    <p class="text-lg opacity-80 mb-4 leading-relaxed">
+                        Established in the heart of Jaipur, The Babe Cave Saloon was born from a passion for empowering beauty. We believe in providing an oasis where creativity thrives and every client feels like royalty. Our mission is simple: *to deliver unparalleled styling and care using ethical, premium products.*
+                    </p>
+                    <ul class="space-y-2 opacity-90 text-sm">
+                        <li class="flex items-center"><i class="ph ph-check-circle-duotone text-lg mr-2 text-primary-pink"></i> Highly skilled, certified stylists</li>
+                        <li class="flex items-center"><i class="ph ph-check-circle-duotone text-lg mr-2 text-primary-pink"></i> Commitment to cruelty-free products</li>
+                        <li class="flex items-center"><i class="ph ph-check-circle-duotone text-lg mr-2 text-primary-pink"></i> Luxurious and welcoming environment</li>
+                    </ul>
+                    <a href="#contact" class="mt-8 inline-block px-6 py-3 bg-accent-gold text-white font-bold rounded-lg transition duration-300 hover:bg-dark-text hover:shadow-xl">
+                        Meet Our Team (Book Now)
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Contact & Booking Section -->
+        <section id="contact" class="py-16 md:py-24 bg-dark-text dark:bg-black transition-colors duration-500 text-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-display font-semibold text-center mb-12 text-primary-pink">
+                    Schedule Your Appointment
+                </h2>
+                <div class="grid lg:grid-cols-2 gap-12">
+                    
+                    <!-- Booking Form -->
+                    <div class="p-6 lg:p-10 rounded-xl bg-white dark:bg-card-dark transition-colors duration-500 card-shadow text-dark-text dark:text-light-bg">
+                        <form id="booking-form" class="space-y-4">
+                            <p class="mb-4 text-sm opacity-80">All fields are required for appointment booking.</p>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <input type="text" placeholder="Your Full Name" required class="form-input w-full p-3 rounded-md border-2 border-gray-300 focus:border-primary-pink focus:ring-primary-pink/50 transition duration-300 bg-white dark:bg-dark-bg dark:border-dark-bg">
+                                <input type="tel" placeholder="Phone Number" required class="form-input w-full p-3 rounded-md border-2 border-gray-300 focus:border-primary-pink focus:ring-primary-pink/50 transition duration-300 bg-white dark:bg-dark-bg dark:border-dark-bg">
+                            </div>
+                            <input type="email" placeholder="Email Address" required class="form-input w-full p-3 rounded-md border-2 border-gray-300 focus:border-primary-pink focus:ring-primary-pink/50 transition duration-300 bg-white dark:bg-dark-bg dark:border-dark-bg">
+                            
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <select required class="form-input w-full p-3 rounded-md border-2 border-gray-300 focus:border-primary-pink focus:ring-primary-pink/50 transition duration-300 bg-white dark:bg-dark-bg dark:border-dark-bg">
+                                    <option value="">Select Service*</option>
+                                    <option value="haircut">Haircut & Styling</option>
+                                    <option value="coloring">Coloring/Highlights</option>
+                                    <option value="facial">Luxury Facial</option>
+                                    <option value="manicure">Manicure/Pedicure</option>
+                                    <option value="bridal">Bridal Makeup</option>
+                                </select>
+                                <input type="date" required class="form-input w-full p-3 rounded-md border-2 border-gray-300 focus:border-primary-pink focus:ring-primary-pink/50 transition duration-300 bg-white dark:bg-dark-bg dark:border-dark-bg">
+                            </div>
+
+                            <textarea placeholder="Any specific requests or preferred time?" rows="3" class="form-input w-full p-3 rounded-md border-2 border-gray-300 focus:border-primary-pink focus:ring-primary-pink/50 transition duration-300 bg-white dark:bg-dark-bg dark:border-dark-bg"></textarea>
+                            
+                            <button type="submit" class="w-full px-6 py-3 bg-primary-pink text-dark-text font-bold text-lg rounded-lg transition duration-300 hover:bg-primary-pink/80 hover:shadow-xl mt-4">
+                                Confirm Booking Request
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Details & Map -->
+                    <div class="space-y-8 text-white">
+                        <div class="space-y-4">
+                            <h3 class="text-2xl font-display font-semibold text-accent-gold">Find Us in Jaipur</h3>
+                            <div class="flex items-start">
+                                <i class="ph ph-map-pin-duotone text-2xl mr-3 text-primary-pink"></i>
+                                <div>
+                                    <p class="font-semibold">Location:</p>
+                                    <p class="opacity-80">301, Fashion Street, C-Scheme, Jaipur, Rajasthan 302001</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="ph ph-phone-call-duotone text-2xl mr-3 text-primary-pink"></i>
+                                <a href="tel:+919876543210" class="hover:text-primary-pink transition duration-300">+91 9876 543 210</a>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="ph ph-envelope-duotone text-2xl mr-3 text-primary-pink"></i>
+                                <a href="mailto:contact@babecavejaipur.com" class="hover:text-primary-pink transition duration-300">contact@babecavejaipur.com</a>
+                            </div>
+                        </div>
+
+                        <!-- Map Integration Placeholder -->
+                        <div class="h-64 rounded-xl overflow-hidden shadow-2xl">
+                            <!-- In a real deployment, use a Google Maps iframe here -->
+                            <iframe src="https://maps.google.com/maps?q=Jaipur%20Rajasthan&t=&z=13&ie=UTF8&iwloc=&output=embed" 
+                                class="w-full h-full border-0" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+
+                        <!-- Social Media Links -->
+                        <div class="flex space-x-6 justify-center lg:justify-start pt-4 border-t border-white/20">
+                            <a href="#" class="text-3xl hover:text-primary-pink transition duration-300"><i class="ph ph-instagram-logo-fill"></i></a>
+                            <a href="#" class="text-3xl hover:text-primary-pink transition duration-300"><i class="ph ph-facebook-logo-fill"></i></a>
+                            <a href="#" class="text-3xl hover:text-primary-pink transition duration-300"><i class="ph ph-pinterest-logo-fill"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-text/90 dark:bg-black/90 py-8 text-center text-xs text-white">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-6 text-sm mb-6">
+                <!-- Hours -->
+                <div>
+                    <h4 class="font-bold text-accent-gold mb-2">BUSINESS HOURS</h4>
+                    <p>Tue - Sat: 10:00 AM - 8:00 PM</p>
+                    <p>Sun: 11:00 AM - 5:00 PM</p>
+                    <p class="text-primary-pink">Closed on Mondays</p>
+                </div>
+                <!-- Newsletter -->
+                <div class="space-y-2">
+                    <h4 class="font-bold text-accent-gold mb-2">STAY GLAMOROUS</h4>
+                    <form onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                        <input type="email" placeholder="Email for exclusive offers" required class="w-full max-w-xs p-2 text-sm rounded-md bg-white/20 placeholder-white/70 text-white border-0 focus:ring-primary-pink/50">
+                        <button type="submit" class="hidden">Subscribe</button>
+                    </form>
+                </div>
+                <!-- Legal -->
+                <div>
+                    <h4 class="font-bold text-accent-gold mb-2">LEGAL</h4>
+                    <a href="#" class="block hover:text-primary-pink">Privacy Policy</a>
+                    <a href="#" class="block hover:text-primary-pink">Terms of Service</a>
+                </div>
+            </div>
+            <p class="mt-8 opacity-70">&copy; 2025 The Babe Cave Saloon, Jaipur. All Rights Reserved. | Designed for Real Business Project.</p>
+        </div>
+    </footer>
+
+    <!-- Confirmation Modal Structure -->
+    <div id="confirmation-modal" class="fixed inset-0 bg-black bg-opacity-70 z-[100] hidden items-center justify-center p-4 transition-all duration-300">
+        <div class="bg-white dark:bg-card-dark p-8 rounded-xl max-w-sm w-full shadow-2xl transform scale-100 transition-transform duration-300 text-dark-text dark:text-light-bg" onclick="event.stopPropagation()">
+            <div class="text-center">
+                <i class="ph ph-calendar-check-duotone text-5xl block mb-4 mx-auto text-primary-pink"></i>
+                <h3 class="text-2xl font-bold mb-2 font-display">Booking Requested!</h3>
+                <p class="text-sm opacity-80 mb-6">
+                    Your appointment request has been successfully submitted. We will contact you within *4 hours* via phone to confirm the exact date and time.
+                </p>
+                <button onclick="closeModal()" class="px-6 py-2 bg-primary-pink text-dark-text font-semibold rounded-lg hover:bg-primary-pink/80 transition duration-300">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Functionality -->
+    <script>
+        // --- 1. Mobile Menu Logic ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.className = 'ph ph-list text-xl';
+            } else {
+                icon.className = 'ph ph-x text-xl';
+            }
+        }
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+
+        // --- 2. Dark/Light Mode Toggle Logic ---
+        const modeToggle = document.getElementById('mode-toggle');
+        const modeIcon = document.getElementById('mode-icon');
+        
+        // Check local storage for theme preference
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            modeIcon.className = 'ph ph-sun text-xl'; // Sun icon for dark mode (to suggest switching to light)
+        } else {
+            document.documentElement.classList.remove('dark');
+            modeIcon.className = 'ph ph-moon text-xl'; // Moon icon for light mode (to suggest switching to dark)
+        }
+
+        modeToggle.addEventListener('click', function() {
+            if (document.documentElement.classList.contains('dark')) {
+                // Switch to light mode
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+                modeIcon.className = 'ph ph-moon text-xl';
+            } else {
+                // Switch to dark mode
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+                modeIcon.className = 'ph ph-sun text-xl';
+            }
+        });
+
+
+        // --- 3. Form Submission & Modal Logic ---
+        const form = document.getElementById('booking-form');
+        const modal = document.getElementById('confirmation-modal');
+
+        function openModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            // Prevent scrolling on the body while modal is open
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            // Restore scrolling on the body
+            document.body.style.overflow = 'auto';
+        }
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            
+            // --- Simulated Client-Side Validation/Submission ---
+            const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+            let allValid = true;
+
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    allValid = false;
+                    // Simple visual indicator for required fields
+                    input.style.borderColor = 'red';
+                } else {
+                    input.style.borderColor = '';
+                }
+            });
+
+            if (allValid) {
+                // In a real app: fetch(API_ENDPOINT, { method: 'POST', body: formData })
+                
+                form.reset();
+                openModal();
+            } else {
+                console.error("Please fill out all required fields.");
+                // Note: using console.error instead of alert as per instructions
+            }
+        });
+        
+        // Close modal when clicking outside of it
+        modal.addEventListener('click', closeModal);
+
+    </script>
+</body>
+</html>
